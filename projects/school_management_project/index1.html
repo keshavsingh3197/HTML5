@@ -35,12 +35,15 @@
 					<div class="tab-pane animated slideInLeft faster" id="register"> 
 						<form id="register-form">
 
-					<div class="input-group mb-2 mt-3">
-					   <div class="input-group-prepend">
-						    <span class="input-group-text bg-warning border-0">Enter school name</span>
-					   </div>
-					   <input type="text" name="name" class="form-control border border-left-0" placeholder="enter school name" required='required' id='school-name'>
-					</div>
+					<!-- Update input groups -->
+<div class="input-group mb-3">
+  <div class="input-group-prepend">
+    <span class="input-group-text bg-primary text-white border-0">
+      <i class="fa fa-school me-2"></i> School Name
+    </span>
+  </div>
+  <input type="text" name="name" class="form-control shadow-sm" placeholder="Enter school name">
+</div>
 
 					<div class="input-group mb-2">
 					   <div class="input-group-prepend">
@@ -86,8 +89,12 @@
 					<div class="alert w-75 float-left mt-3 pt-2 d-none" id="message">
 						
 					</div>
-				<button type="submit" class="btn btn-success mt-3 float-right">Submit now</button>
 				</form>
+				<div class="text-center mt-4">
+    <button type="submit" class="btn btn-submit px-5" form="register-form">
+        <i class="fa fa-check-circle mr-2"></i>Register School
+    </button>
+</div>
 					</div>
 					<!-- login -->
 					<div class="tab-pane active animated slideInLeft faster" id="login"> 
@@ -108,8 +115,12 @@
 							<div class="alert d-none float-left w-75" id="login_alert">
 								<i class='fa fa-close close text-danger' data-dismiss='alert'></i>
 							</div>
-							<button type="submit" class="btn btn-success float-right">Login --></button>
-						</form>
+							</form>
+							<div class="text-center mt-4">
+    <button type="submit" class="btn btn-login px-5" form="login_form">
+        <i class="fa fa-sign-in mr-2"></i>Sign In
+    </button>
+</div>
 					</div>
 				</div>
 			</div>
@@ -318,6 +329,22 @@ $(document).ready(function(){
 		return false
 	})
 })
+// Add to script section
+$("#register-form, #login_form").on('submit', function() {
+    const submitBtn = $(this).find('button[type="submit"]');
+    const originalText = submitBtn.html();
+    
+    submitBtn.addClass('btn-loading');
+    submitBtn.html('<i class="fa fa-circle-o-notch fa-spin mr-2"></i>Processing...');
+    submitBtn.prop('disabled', true);
+    
+    // Re-enable after response (adjust timing as needed)
+    setTimeout(() => {
+        submitBtn.removeClass('btn-loading');
+        submitBtn.html(originalText);
+        submitBtn.prop('disabled', false);
+    }, 2000);
+});
 </script>
 </body>
 </html>
